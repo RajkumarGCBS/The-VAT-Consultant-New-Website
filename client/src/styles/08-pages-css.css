@@ -309,6 +309,3 @@
   .ct-fields{grid-template-columns:minmax(0,1fr)}
   .ct-form h2,.ct-done h2{font-size:24px}
 }
-
-/* service card descriptions: three lines of similar length (see fitThreeLines in sections/Services.jsx) */
-.sv-desc{text-wrap:balance}
