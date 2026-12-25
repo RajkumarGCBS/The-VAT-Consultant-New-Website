@@ -85,9 +85,9 @@ export default function Services() {
               {t("VAT Registration")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Register your business under VAT with the FTA, with all paperwork handled for you.")}
+              {t("Register your business under VAT with the FTA, with all paperwork and follow-up handled for you.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20VAT%20Registration.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -107,9 +107,9 @@ export default function Services() {
               {t("VAT De-Registration")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Cancel your VAT registration cleanly when your business no longer needs it.")}
+              {t("Cancel your VAT registration cleanly with the FTA when your business no longer needs to be registered.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20VAT%20De-Registration.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -129,9 +129,9 @@ export default function Services() {
               {t("VAT Return Filing")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Accurate, on-time VAT returns so you never face a late-filing penalty.")}
+              {t("Accurate, on-time VAT returns filed with the FTA, so your business never faces a late-filing penalty.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20VAT%20Return%20Filing.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -151,9 +151,9 @@ export default function Services() {
               {t("VAT Amendment")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Update your VAT registration whenever your business details change.")}
+              {t("Update your VAT registration with the FTA whenever your trade licence or business details change.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20VAT%20Amendment.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -173,9 +173,9 @@ export default function Services() {
               {t("VAT Audit")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("A full review of your VAT records to keep you compliant and audit-ready.")}
+              {t("A full review of your VAT records and filings to keep your business compliant and audit-ready.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20VAT%20Audit.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -195,9 +195,9 @@ export default function Services() {
               {t("VAT Refund")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Claim back the VAT you are entitled to, with complete documentation.")}
+              {t("Claim back the VAT you are entitled to, with complete documentation prepared and submitted for you.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20VAT%20Refund.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -220,9 +220,9 @@ export default function Services() {
               {t("CT Implementation")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Set up your books and processes for Corporate Tax from day one.")}
+              {t("Set up your books, systems and processes for UAE Corporate Tax correctly, right from day one.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20CT%20Implementation.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -242,9 +242,9 @@ export default function Services() {
               {t("CT Advisory")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Expert advice tailored to your structure, free-zone status and growth plans.")}
+              {t("Expert Corporate Tax advice tailored to your business structure, free-zone status and growth plans.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20CT%20Advisory.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -264,9 +264,9 @@ export default function Services() {
               {t("CT Registration")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Register your business for UAE Corporate Tax before the deadline.")}
+              {t("Register your business for UAE Corporate Tax with the FTA before the deadline, and avoid penalties.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20CT%20Registration.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -286,9 +286,9 @@ export default function Services() {
               {t("CT Filing")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Prepare and file your Corporate Tax return accurately and on time.")}
+              {t("Prepare and file your UAE Corporate Tax return accurately and on time, with full supporting workings.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20CT%20Filing.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -311,9 +311,9 @@ export default function Services() {
               {t("Excise Tax Registration")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Register for excise tax if you import, produce or store excise goods.")}
+              {t("Register for UAE excise tax with the FTA if your business imports, produces or stores excise goods.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20Excise%20Tax%20Registration.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -333,9 +333,9 @@ export default function Services() {
               {t("Excise Returns")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Timely excise return submissions with full supporting records.")}
+              {t("Timely excise tax return submissions to the FTA, backed by complete and accurate supporting records.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20Excise%20Returns.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -358,9 +358,9 @@ export default function Services() {
               {t("Bookkeeping")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Clean, reconciled books every month, ready for tax and audit.")}
+              {t("Clean, reconciled books every month, so your accounts are always ready for tax filing and audit.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20Bookkeeping.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -380,9 +380,9 @@ export default function Services() {
               {t("Outsource CFO")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Senior finance leadership without the cost of a full-time hire.")}
+              {t("Senior finance leadership for planning, reporting and cash flow, without the cost of a full-time hire.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20Outsource%20CFO.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -402,9 +402,9 @@ export default function Services() {
               {t("Internal Audit")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Independent review of your controls, processes and risks.")}
+              {t("An independent review of your internal controls, processes and risks, with clear recommendations.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20Internal%20Audit.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -424,9 +424,9 @@ export default function Services() {
               {t("External Audit")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Meet legal requirements with certified external audit support.")}
+              {t("Meet your legal and licensing requirements with certified external audit support, start to finish.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20External%20Audit.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -446,9 +446,9 @@ export default function Services() {
               {t("Inventory Audit")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Verify stock levels and valuations against your records.")}
+              {t("Verify your stock levels and valuations against your records, and find any gaps before they cost you.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20Inventory%20Audit.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -468,9 +468,9 @@ export default function Services() {
               {t("Backlog Accounting")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Catch up on pending periods quickly and correctly.")}
+              {t("Catch up on pending accounting periods quickly and correctly, so your books are fully up to date.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20Backlog%20Accounting.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -493,9 +493,9 @@ export default function Services() {
               {t("ESR Notification")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Submit your Economic Substance notification on time.")}
+              {t("Submit your Economic Substance notification on time, with the right details for your business.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20ESR%20Notification.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -515,9 +515,9 @@ export default function Services() {
               {t("ESR Registration")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Register your entity under the Economic Substance Regulations.")}
+              {t("Register your entity under the UAE Economic Substance Regulations, with every step handled for you.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20ESR%20Registration.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -537,9 +537,9 @@ export default function Services() {
               {t("ESR Filing")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Prepare and file your economic substance report.")}
+              {t("Prepare and file your Economic Substance report on time, with all supporting documents in order.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20ESR%20Filing.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -562,9 +562,9 @@ export default function Services() {
               {t("goAML Registration")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Register on goAML to meet UAE anti-money-laundering rules.")}
+              {t("Register on goAML to meet UAE anti-money-laundering rules, with your reporting set up correctly.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20goAML%20Registration.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -584,9 +584,9 @@ export default function Services() {
               {t("Tax Residency (TRC)")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Get your Tax Residency Certificate to claim treaty benefits.")}
+              {t("Get your UAE Tax Residency Certificate to claim tax treaty benefits, with paperwork handled.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20Tax%20Residency%20%28TRC%29.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -606,9 +606,9 @@ export default function Services() {
               {t("Custom Registration")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Register with UAE customs to import and export goods.")}
+              {t("Register with UAE customs to import and export, with your customs code and papers ready.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20Custom%20Registration.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -628,9 +628,9 @@ export default function Services() {
               {t("Business Setup")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Start your company in the UAE with end-to-end support.")}
+              {t("Start your company in the UAE with end-to-end support, from the first plan to your trade licence.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20Business%20Setup.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">
@@ -650,9 +650,9 @@ export default function Services() {
               {t("Company Liquidation")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
-              {t("Close your company properly, with all tax obligations settled.")}
+              {t("Close your company properly, with all tax obligations settled and tax registrations cancelled.")}
             </span>
           </p>
           <a href={wa("https://wa.me/971567019408?text=Hello%2C%20I%20would%20like%20help%20with%20Company%20Liquidation.")} rel="noopener" style={{alignSelf: "flex-start", background: "rgb(255, 255, 255)", textDecoration: "none", fontSize: "14px", padding: "11px 20px", borderRadius: "999px"}} target="_blank">

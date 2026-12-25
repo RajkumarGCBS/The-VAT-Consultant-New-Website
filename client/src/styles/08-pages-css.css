@@ -309,3 +309,6 @@
   .ct-fields{grid-template-columns:minmax(0,1fr)}
   .ct-form h2,.ct-done h2{font-size:24px}
 }
+
+/* service card descriptions always take (at least) three lines, so the cards line up */
+.sv-desc{min-height:calc(1.55em * 3);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
