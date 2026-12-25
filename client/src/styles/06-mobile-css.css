@@ -1,0 +1,84 @@
+/* ===== Mobile redesign (phones, 760px and below) ===== */
+.mnav{display:none}
+.mb-acc summary .cr{width:18px!important;height:18px!important;transition:transform .2s}
+@media (max-width:760px){
+ /* --- rhythm: 80px between sections instead of 112px --- */
+ #services,#faq,#trusted{padding-top:40px!important;padding-bottom:40px!important}
+ #why>div:first-child,#about>div:first-child,#process>div:first-child,#reviews>div:first-child,#news>div:first-child{padding-top:40px!important;padding-bottom:40px!important}
+ #deadlines{padding-top:20px!important;padding-bottom:40px!important}
+ #glance>div:first-child{padding-top:40px!important;padding-bottom:40px!important}
+ #awards .aw-head{padding-top:40px!important;padding-bottom:20px!important}
+ #whatsapp{padding-top:40px!important;padding-bottom:40px!important}
+ section h2{letter-spacing:-.02em}
+
+ /* --- swipe rows --- */
+ .mcar{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:12px!important;
+   margin-left:-18px!important;margin-right:-18px!important;padding:2px 18px 4px!important;scroll-padding-left:18px;scrollbar-width:none;-webkit-overflow-scrolling:touch;grid-template-columns:none!important}
+ .mcar::-webkit-scrollbar{display:none}
+ .mcar{align-items:flex-start!important;overflow-y:hidden;transition:height .3s ease}
+ .mcar>*{flex:0 0 84%!important;max-width:84%!important;scroll-snap-align:start;min-width:0!important;grid-column:auto!important}
+ .mcar[style*="display: none"],.mcar[style*="display:none"],.mcar[hidden]{display:none!important}
+ .mcar>[hidden],.mcar>[style*="display: none"],.mcar>[style*="display:none"]{display:none!important}
+ .mnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
+ .mnav .mdots{display:flex;justify-content:center;align-items:center;gap:6px;flex:1;flex-wrap:wrap}
+ .mnav .mdots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#CFCAC2;transition:width .2s,background .2s;cursor:pointer}
+ .mnav .mdots button[aria-current="true"]{width:24px;background:#1C1C1A}
+ .mnav .marr{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:1.5px solid #1C1C1A;background:#fff;color:#1C1C1A;display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .15s,background .15s}
+ .mnav .marr:active{background:#F6DF4A}
+ .mnav .marr[disabled]{opacity:.3;cursor:default}
+ .mnav .marr svg{width:18px;height:18px}
+ #deadlines .mnav .mdots button{background:#55524D}#deadlines .mnav .mdots button[aria-current="true"]{background:#F6DF4A}
+ #deadlines .mnav .marr{background:transparent;border-color:#F6DF4A;color:#F6DF4A}
+ .mcar[style*="display: none"]+.mnav,.mcar[style*="display:none"]+.mnav,.mcar[hidden]+.mnav{display:none!important}
+ .mswipe-hint{display:block;font-size:12px;color:#8A8680;margin:-4px 0 10px}
+
+ /* --- services: one-line scrolling tabs, swipeable cards --- */
+ #services [role=tablist]{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -18px!important;padding:2px 18px!important;scroll-padding-left:18px}
+ #services [role=tablist]::-webkit-scrollbar{display:none}
+ #services [role=tablist]>*{flex:0 0 auto;white-space:nowrap}
+ #services article{min-height:0!important}
+
+ /* --- why choose us: 2 x 2 figures --- */
+ #why .why-list{display:grid!important;grid-template-columns:1fr 1fr;border-bottom:0!important;gap:0}
+ #why .why-list>.tile{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;padding:20px 14px 20px 0!important;border-top:1px solid #E3E0DA}
+ #why .why-list>.tile:nth-child(2n){padding-left:14px!important;padding-right:0!important;border-left:1px solid #E3E0DA}
+ #why .why-list>.tile>div{flex:none!important}
+ #why .why-list .countup{font-size:40px!important}
+ #why .why-list h3{flex:none!important;font-size:20px!important;line-height:1.3!important}
+ #why .why-list p{display:none!important}
+ #why .why-fig{max-height:220px;overflow:hidden}
+
+ /* --- made in UAE: 2 x 2 figures --- */
+ #about .statgrid{--statcols:2!important;column-gap:16px!important}
+ #about .statgrid>div{padding-top:16px!important;padding-bottom:16px!important}
+ #about .statgrid [class*=countup],#about .statgrid b,#about .statgrid strong{font-size:34px!important}
+
+ /* --- reviews: keep the summary and quote side by side feel --- */
+ #reviews .pill{width:100%;text-align:center}
+
+ /* --- news filters: one scrolling line --- */
+ #news [role=group][aria-label="Filter news"]{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}
+ #news [role=group][aria-label="Filter news"]::-webkit-scrollbar{display:none}
+ #news .nf{flex:0 0 auto;white-space:nowrap}
+
+ /* --- glance cards: equal width slides --- */
+ #glance .glance-grid.mcar>*{flex-basis:86%!important;max-width:86%!important}
+
+ #awards .aw-grid figure > div{aspect-ratio:auto!important;height:84px!important;padding:12px!important}
+ #awards .aw-grid figure > div svg,#awards .aw-grid figure > div img{max-height:44px;width:auto}
+ #awards .aw-grid figure:last-child > div{height:84px!important}
+ #about div.s-min-height-380px{min-height:220px!important;height:220px}
+ /* two cards side by side on large phones and small tablets */
+ @media (min-width:521px){ .mcar>*{flex-basis:calc(50% - 6px)!important;max-width:calc(50% - 6px)!important} #glance .glance-grid.mcar>*{flex-basis:calc(50% - 6px)!important;max-width:calc(50% - 6px)!important} }
+ /* floating WhatsApp: compact round button on phones so it never covers content */
+ #float-pill{left:auto!important;right:16px!important;bottom:16px!important;width:58px!important;height:58px!important;padding:0!important;border:0!important;
+   font-size:0!important;color:transparent!important;justify-content:center!important;background:#1E7E34 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z'/%3E%3C/svg%3E") center/28px 28px no-repeat!important;box-shadow:0 8px 24px rgba(0,0,0,.25)!important}
+ #float-pill>span{display:none!important}
+ #float-pill.fab-away{opacity:0!important;pointer-events:none!important;transform:scale(.8)!important}
+ #float-pill{transition:opacity .2s,transform .2s!important}
+ /* swipe rows bleed to the screen edge using the real page margin */
+ .mcar{margin-left:calc(-1 * var(--g,18px))!important;margin-right:calc(-1 * var(--g,18px))!important;padding-left:var(--g,18px)!important;padding-right:var(--g,18px)!important;scroll-padding-left:var(--g,18px)}
+ #services [role=tablist],#news [role=group][aria-label="Filter news"]{margin-left:calc(-1 * var(--g,18px))!important;margin-right:calc(-1 * var(--g,18px))!important;padding-left:var(--g,18px)!important;padding-right:var(--g,18px)!important;scroll-padding-left:var(--g,18px)}
+ /* footer: a little tighter */
+ .ft-main{padding-top:40px!important}
+}

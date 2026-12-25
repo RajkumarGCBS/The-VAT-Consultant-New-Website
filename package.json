@@ -1,0 +1,37 @@
+{
+  "name": "tvc-platform",
+  "version": "1.0.0",
+  "description": "The VAT Consultant – website (React), client portal and admin dashboard (Node.js + Express + PostgreSQL)",
+  "private": true,
+  "main": "src/server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "client:install": "npm --prefix client install",
+    "client:dev": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "migrate": "node scripts/migrate.js",
+    "seed": "node scripts/seed.js",
+    "create-admin": "node scripts/create-admin.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.5",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "node-html-parser": "^9.0.23",
+    "pg": "^8.13.1",
+    "sharp": "^0.35.6",
+    "zod": "^3.24.1"
+  }
+}

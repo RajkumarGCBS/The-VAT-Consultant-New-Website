@@ -1,0 +1,39 @@
+# Run everything with:  docker compose up -d --build
+# Then create your admin: docker compose exec app npm run create-admin -- you@thevatconsultant.com "Your Name"
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tvc
+      POSTGRES_USER: tvc
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in a .env file next to this one}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tvc -d tvc"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgres://tvc:${DB_PASSWORD}@db:5432/tvc
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in a .env file next to this one}
+      TRUST_PROXY: "true"
+      SITE_URL: ${SITE_URL:-https://thevatconsultant.com}
+      UPLOAD_DIR: /app/storage/uploads
+    ports:
+      - "3000:3000"
+    volumes:
+      - uploads:/app/storage/uploads
+
+volumes:
+  pgdata:
+  uploads:

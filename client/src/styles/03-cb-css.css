@@ -1,0 +1,21 @@
+.cb-form{width:100%;max-width:860px;margin-top:10px;padding-top:22px;border-top:1px solid rgba(28,28,26,.18);display:flex;flex-direction:column;gap:14px;align-items:center}
+.cb-title{margin:0;font-weight:700;font-size:18px}
+.cb-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;align-items:end}
+.cb-form label{display:flex;flex-direction:column;gap:8px;text-align:start;font-size:14px;font-weight:600}
+/* Inputs and the dropdown share one look: same height, border, padding and text. */
+.cb-form input,.cb-form select{box-sizing:border-box;width:100%;height:52px;margin:0;border-radius:14px;border:1px solid rgba(28,28,26,.16);background-color:#fff;padding:0 16px;font:inherit;font-size:15px;font-weight:500;line-height:normal;color:#1C1C1A;box-shadow:0 1px 2px rgba(28,28,26,.04);transition:border-color .15s,box-shadow .15s}
+.cb-form input::placeholder{color:#8F8A83;opacity:1;font-weight:400}
+.cb-form input:hover,.cb-form select:hover{border-color:rgba(28,28,26,.4)}
+.cb-form select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-inline-end:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231C1C1A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+[dir=rtl] .cb-form select{background-position:left 16px center}
+[dir=rtl] .cb-form input[type=tel]{direction:ltr;text-align:right}
+.cb-form select:has(option[value=""]:checked){color:#8F8A83;font-weight:400}
+.cb-form select option{color:#1C1C1A}
+.cb-form input:focus-visible,.cb-form select:focus-visible{outline:3px solid #1C1C1A;outline-offset:1px}
+.cb-hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0;pointer-events:none}
+.cb-btn{background:#1C1C1A;color:#fff;border:0;border-radius:999px;min-width:200px;height:52px;padding:0 40px;font:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:background .15s,transform .15s}
+.cb-btn:hover{background:#000;transform:translateY(-1px)}
+.cb-btn[disabled]{opacity:.6;cursor:wait}
+.cb-msg{margin:0;font-size:14px;font-weight:600;min-height:1em}
+.cb-msg:empty{display:none}
+@media (max-width:760px){.cb-row{grid-template-columns:1fr;gap:14px}.cb-btn{width:100%}.cb-form input,.cb-form select{font-size:16px}}

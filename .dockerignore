@@ -1,0 +1,11 @@
+node_modules
+.env
+storage/uploads/*
+test
+*.log
+.git
+
+client/node_modules
+client/dist
+client/dist-ssr
+legacy

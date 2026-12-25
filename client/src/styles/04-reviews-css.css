@@ -1,0 +1,15 @@
+#news .news-img{display:block;width:calc(100% + 44px);max-width:none;height:auto;aspect-ratio:5/2;object-fit:cover;margin:-22px -22px 2px;border-radius:19px 19px 0 0;background:#F4F2EE}
+
+.rq-box{display:grid}
+#reviews figure:has(.rq-box){position:relative}
+.rq-nav{position:absolute;bottom:40px;inset-inline-end:36px;display:flex;gap:8px}
+@media (max-width:420px){.rq-nav{bottom:auto;top:28px;inset-inline-end:28px}}
+.rq-arr{width:40px;height:40px;border-radius:50%;border:1px solid #DDD9D2;background:#FFFFFF;color:#1C1C1A;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.rq-arr:hover{border-color:#1C1C1A;background:#F6DF4A}
+.rq-arr:focus-visible{outline:2px solid #1C1C1A;outline-offset:2px}
+html[dir=rtl] .rq-arr svg{transform:scaleX(-1)}
+.rq{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+.rq.on{opacity:1;visibility:visible;transition:opacity .6s ease,visibility 0s}
+.rq-cap{transition:opacity .3s ease}.rq-cap.fade{opacity:0}
+html[dir=rtl] .rq-box{text-align:right}
+@media (prefers-reduced-motion:reduce){.rq,.rq.on,.rq-cap{transition:none}}

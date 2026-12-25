@@ -1,0 +1,13 @@
+node_modules/
+.env
+storage/uploads/*
+!storage/uploads/.gitkeep
+*.log
+
+# React homepage build output (made by `npm run build`)
+client/dist/
+client/dist-ssr/
+
+# build archives and editor settings
+*.zip
+.vscode/
