@@ -7,11 +7,57 @@ import { CATEGORIES } from '../lib/services.js';
 // Tab order on this section, as category ids from lib/services.js.
 const TAB_CATS = ['vat', 'ct', 'excise', 'accounting', 'esr', 'more'];
 
+// Card descriptions wrap onto exactly three lines: when a text is short enough
+// to fit in fewer, its paragraph is narrowed until it fills three. Measured in
+// the browser, so it follows the screen size, zoom, font and language.
+function fitThreeLines(root) {
+  if (!root) return;
+  const lines = (span) => new Set([...span.getClientRects()].map((r) => Math.round(r.top))).size;
+  for (const p of root.querySelectorAll('.sv-desc')) {
+    const span = p.firstElementChild;
+    p.style.maxWidth = '';
+    if (!span || !p.offsetParent || lines(span) >= 3) continue;
+    const full = p.clientWidth;
+    let lo = Math.floor(full * 0.25), hi = full;   // widest width that still gives 3 lines
+    p.style.maxWidth = lo + 'px';
+    if (lines(span) < 3) { p.style.maxWidth = ''; continue; }
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      p.style.maxWidth = mid + 'px';
+      if (lines(span) >= 3) lo = mid; else hi = mid;
+    }
+    p.style.maxWidth = lo + 'px';
+    if (lines(span) !== 3) p.style.maxWidth = '';
+  }
+}
+
 export default function Services() {
   const t = useT();
   const { openConsult, wa, tab, setTab } = useSite();
   const row = useCarousel('services', [tab]);
   const tablist = useRef(null);
+  const section = useRef(null);
+  useLayoutEffect(() => {
+    const el = section.current;
+    let frame = 0;
+    const fit = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => fitThreeLines(el)); };
+    fitThreeLines(el);
+    // refit when a card changes width (window resize, phone swipe row, tab switch)
+    const widths = new WeakMap();
+    const ro = new ResizeObserver((list) => {
+      let changed = false;
+      for (const e of list) { const w = Math.round(e.contentRect.width); if (widths.get(e.target) !== w) { widths.set(e.target, w); changed = true; } }
+      if (changed) fit();
+    });
+    el.querySelectorAll('article').forEach((card) => ro.observe(card));
+    // and when the text changes (English <-> Arabic)
+    const mo = new MutationObserver(fit);
+    mo.observe(el, { childList: true, characterData: true, subtree: true });
+    // and when a font finishes loading (the Arabic font loads on first switch)
+    document.fonts?.ready.then(fit);
+    document.fonts?.addEventListener?.('loadingdone', fit);
+    return () => { ro.disconnect(); mo.disconnect(); document.fonts?.removeEventListener?.('loadingdone', fit); cancelAnimationFrame(frame); };
+  }, [tab, t]);
   useLayoutEffect(() => {
     if (!row.phone) return;
     const fix = () => setGutter(tablist.current);
@@ -27,7 +73,7 @@ export default function Services() {
   const panel = (i) => ({ ref: tab === i ? row.ref : undefined, className: tab === i ? row.cls.trim() || undefined : undefined, ...(tab === i ? row.props : {}) });
   const panelStyle = (i) => ({ display: tab === i ? 'grid' : 'none', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '16px' });
   return (
-    <section id="services" style={{maxWidth: "1280px", margin: "0px auto", padding: "56px 36px", display: "flex", flexDirection: "column", gap: "36px"}} className="s-padding-56px-36px">
+    <section id="services" ref={section} style={{maxWidth: "1280px", margin: "0px auto", padding: "56px 36px", display: "flex", flexDirection: "column", gap: "36px"}} className="s-padding-56px-36px">
       <div style={{display: "flex", gap: "32px", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap"}}>
         <h2 style={{margin: "0px", flex: "1 1 520px", fontSize: "52px", lineHeight: "1.08", textTransform: "uppercase"}} className="s-flex-1-1-520px">
           {t("Every UAE tax service, one expert team")}
@@ -85,7 +131,7 @@ export default function Services() {
               {t("VAT Registration")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Register your business under VAT with the FTA, with all paperwork handled for you.")}
             </span>
@@ -107,7 +153,7 @@ export default function Services() {
               {t("VAT De-Registration")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Cancel your VAT registration cleanly when your business no longer needs it.")}
             </span>
@@ -129,7 +175,7 @@ export default function Services() {
               {t("VAT Return Filing")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Accurate, on-time VAT returns so you never face a late-filing penalty.")}
             </span>
@@ -151,7 +197,7 @@ export default function Services() {
               {t("VAT Amendment")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Update your VAT registration whenever your business details change.")}
             </span>
@@ -173,7 +219,7 @@ export default function Services() {
               {t("VAT Audit")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("A full review of your VAT records to keep you compliant and audit-ready.")}
             </span>
@@ -195,7 +241,7 @@ export default function Services() {
               {t("VAT Refund")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Claim back the VAT you are entitled to, with complete documentation.")}
             </span>
@@ -220,7 +266,7 @@ export default function Services() {
               {t("CT Implementation")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Set up your books and processes for Corporate Tax from day one.")}
             </span>
@@ -242,7 +288,7 @@ export default function Services() {
               {t("CT Advisory")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Expert advice tailored to your structure, free-zone status and growth plans.")}
             </span>
@@ -264,7 +310,7 @@ export default function Services() {
               {t("CT Registration")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Register your business for UAE Corporate Tax before the deadline.")}
             </span>
@@ -286,7 +332,7 @@ export default function Services() {
               {t("CT Filing")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Prepare and file your Corporate Tax return accurately and on time.")}
             </span>
@@ -311,7 +357,7 @@ export default function Services() {
               {t("Excise Tax Registration")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Register for excise tax if you import, produce or store excise goods.")}
             </span>
@@ -333,7 +379,7 @@ export default function Services() {
               {t("Excise Returns")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Timely excise return submissions with full supporting records.")}
             </span>
@@ -358,7 +404,7 @@ export default function Services() {
               {t("Bookkeeping")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Clean, reconciled books every month, ready for tax and audit.")}
             </span>
@@ -380,7 +426,7 @@ export default function Services() {
               {t("Outsource CFO")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Senior finance leadership without the cost of a full-time hire.")}
             </span>
@@ -402,7 +448,7 @@ export default function Services() {
               {t("Internal Audit")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Independent review of your controls, processes and risks.")}
             </span>
@@ -424,7 +470,7 @@ export default function Services() {
               {t("External Audit")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Meet legal requirements with certified external audit support.")}
             </span>
@@ -446,7 +492,7 @@ export default function Services() {
               {t("Inventory Audit")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Verify stock levels and valuations against your records.")}
             </span>
@@ -468,7 +514,7 @@ export default function Services() {
               {t("Backlog Accounting")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Catch up on pending periods quickly and correctly.")}
             </span>
@@ -493,7 +539,7 @@ export default function Services() {
               {t("ESR Notification")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Submit your Economic Substance notification on time.")}
             </span>
@@ -515,7 +561,7 @@ export default function Services() {
               {t("ESR Registration")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Register your entity under the Economic Substance Regulations.")}
             </span>
@@ -537,7 +583,7 @@ export default function Services() {
               {t("ESR Filing")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Prepare and file your economic substance report.")}
             </span>
@@ -562,7 +608,7 @@ export default function Services() {
               {t("goAML Registration")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Register on goAML to meet UAE anti-money-laundering rules.")}
             </span>
@@ -584,7 +630,7 @@ export default function Services() {
               {t("Tax Residency (TRC)")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Get your Tax Residency Certificate to claim treaty benefits.")}
             </span>
@@ -606,7 +652,7 @@ export default function Services() {
               {t("Custom Registration")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Register with UAE customs to import and export goods.")}
             </span>
@@ -628,7 +674,7 @@ export default function Services() {
               {t("Business Setup")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Start your company in the UAE with end-to-end support.")}
             </span>
@@ -650,7 +696,7 @@ export default function Services() {
               {t("Company Liquidation")}
             </a>
           </h3>
-          <p style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
+          <p className="sv-desc" style={{margin: "0px", fontSize: "14px", lineHeight: "1.55", color: "rgb(107, 103, 99)", flexGrow: "1"}}>
             <span className="sc-interp">
               {t("Close your company properly, with all tax obligations settled.")}
             </span>
