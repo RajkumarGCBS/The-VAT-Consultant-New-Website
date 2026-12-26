@@ -170,6 +170,7 @@ html{scroll-padding-top:96px}
  .hd-logo img{height:50px}
  .hd-login span,.hd-wa span{display:none}
  .hd-actions .hd-btn{width:44px;padding:0}
+ .hd-actions .hd-wa{display:none}
  .mb-cta{grid-template-columns:1fr}
 }
 @media (max-width:640px){.tagband-wrap{padding:12px 16px 0!important}.tagband{padding:28px 24px!important}}.tb-l{display:block}@media (min-width:900px){.tb-l{white-space:nowrap}}.dl-roadmap{margin-top:4px}@media (max-width:640px){.dl-roadmap{padding:20px!important}}
