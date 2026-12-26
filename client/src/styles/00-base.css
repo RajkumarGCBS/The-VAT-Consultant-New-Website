@@ -275,3 +275,14 @@ button:hover>.faq-chev:not(.is-open){border-color:#1C1C1A}
 .rm-in .rm-dot.is-next::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(246,223,74,.75);opacity:0;animation:rmPulse 1.9s ease-out infinite;animation-delay:calc(var(--rm-n) * .28s + .7s)}
 @keyframes rmPulse{0%{transform:scale(.75);opacity:.9}100%{transform:scale(1.7);opacity:0}}
 @media (prefers-reduced-motion:reduce){.rm-ready .rm,.rm-ready .rm-dot,.rm-ready .rm-prog{opacity:1!important;transform:none!important;transition:none!important}.rm-dot.is-next::after{animation:none!important}}
+/* "Book your free consultation" checklist animation (classes set in Trusted.jsx) */
+.ck-ready li{opacity:0;transform:translateX(-18px)}
+.ck-in li{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i) * .14s + .1s)}
+.ck-ready .ck-ic{transform:scale(0) rotate(-90deg)}
+.ck-in .ck-ic{transform:none;transition:transform .5s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i) * .14s + .25s)}
+.ck-in .ck-ic{animation:ckGlow .9s ease-out both;animation-delay:calc(var(--i) * .14s + .45s)}
+@keyframes ckGlow{0%{box-shadow:0 0 0 0 rgba(246,223,74,.6)}100%{box-shadow:0 0 0 10px rgba(246,223,74,0)}}
+[dir=rtl] .ck-ready li{transform:translateX(18px)}
+.bb-glow{animation:bbGlow 7s ease-in-out infinite}
+@keyframes bbGlow{0%,100%{transform:translate(0,0) scale(1);opacity:1}50%{transform:translate(-24px,18px) scale(1.18);opacity:.75}}
+@media (prefers-reduced-motion:reduce){.ck-ready li,.ck-ready .ck-ic{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}.bb-glow{animation:none!important}}
