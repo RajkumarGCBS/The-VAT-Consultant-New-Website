@@ -10,6 +10,11 @@
  .marquee-track{animation-duration:36s}
  .marquee-track>div{flex-basis:170px!important;height:76px!important;padding:14px 26px!important}
  .marquee-track img{max-height:32px!important}
+ #about .ab-badge{left:12px!important;right:auto!important;bottom:12px!important;max-width:calc(100% - 24px);padding:9px 14px 9px 10px!important;gap:10px!important;border-radius:12px!important}
+ #about .ab-badge>span:first-child{width:30px!important;height:30px!important;border-radius:9px!important}
+ #about .ab-badge svg{width:17px;height:17px}
+ #about .ab-badge>span:last-child>span:first-child{font-size:13px!important}
+ #about .ab-badge>span:last-child>span:last-child{font-size:11.5px!important}
  #awards .aw-head{padding-top:40px!important;padding-bottom:20px!important}
  #whatsapp{padding-top:40px!important;padding-bottom:40px!important}
  section h2{letter-spacing:-.02em}
