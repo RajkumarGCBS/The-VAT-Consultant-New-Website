@@ -25,7 +25,7 @@ export default function Hero() {
         <video ref={video} aria-hidden="true" autoPlay loop muted playsInline poster="/assets/img/hero-team-poster.jpg" src="/assets/video/hero-team.mp4" style={{position: "absolute", inset: "0px", width: "100%", height: "100%", objectFit: "cover"}} />
         <span aria-hidden="true" style={{position: "absolute", inset: "0", background: "linear-gradient(90deg, rgba(20,20,18,.82) 0%, rgba(20,20,18,.55) 55%, rgba(20,20,18,.2) 100%)"}} className="s-linear-gradient-90deg" />
         <div style={{position: "relative", flex: "999 1 520px", minWidth: "0px", display: "flex", flexDirection: "column", gap: "20px"}} className="s-flex-999-1-520px">
-          <span style={{alignSelf: "flex-start", fontSize: "11.5px", lineHeight: "1.2", color: "rgb(28, 28, 26)", background: "rgb(246, 223, 74)", padding: "5px 11px", borderRadius: "999px"}}>
+          <span style={{alignSelf: "flex-start", fontSize: "14px", fontWeight: "500", lineHeight: "1.2", color: "rgb(28, 28, 26)", background: "rgb(246, 223, 74)", padding: "8px 16px", borderRadius: "999px"}}>
             {t("FTA Approved Tax Agency")}
           </span>
           <h1 style={{margin: "0px", fontSize: "clamp(34px, 4.8vw, 68px)", lineHeight: "1.06", color: "rgb(255, 255, 255)", textTransform: "uppercase"}}>
