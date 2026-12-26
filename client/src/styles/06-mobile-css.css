@@ -55,6 +55,12 @@
  #about .statgrid{--statcols:2!important;column-gap:16px!important}
  #about .statgrid>div{padding-top:16px!important;padding-bottom:16px!important}
  #about .statgrid [class*=countup],#about .statgrid b,#about .statgrid strong{font-size:34px!important}
+ #about .statgrid{column-gap:14px!important}
+ #about .statgrid>div{padding:14px 0 14px!important;gap:4px!important}
+ #about .statgrid [class*=countup]{font-size:30px!important}
+ #about .statgrid>div>span:nth-child(2){font-size:15px!important;line-height:1.3}
+ #about .statgrid>div>span:nth-child(3){font-size:13px!important;line-height:1.4!important}
+ #about .s-flex-2-1-560px{padding:12px 20px 14px!important;border-radius:20px!important}
 
  /* --- reviews: keep the summary and quote side by side feel --- */
  #reviews .pill{width:100%;text-align:center}
