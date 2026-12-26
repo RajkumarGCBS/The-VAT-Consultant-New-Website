@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { useT } from '../i18n.jsx';
 import { useNow } from '../hooks/useNow.js';
 import { useCarousel } from '../hooks/useCarousel.jsx';
@@ -15,6 +16,37 @@ export default function Deadlines({ heading: H = 'h2' }) {
   const dotStyle = (i) => ({ position: 'absolute', top: '0', left: '0', width: '22px', height: '22px', borderRadius: '50%', border: '2px solid #A8A49E', background: rm[i] ? (rm[i] === 'passed' ? '#1C1C1A' : '#F6DF4A') : '#1C1C1A', color: rm[i] === 'passed' ? '#F6DF4A' : undefined, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px' });
   const nextChip = (i) => rm[i] === 'next' ? <span style={{ alignSelf: 'flex-start', fontSize: '12px', fontWeight: '600', background: '#F6DF4A', color: '#1C1C1A', borderRadius: '999px', padding: '2px 8px' }}>{t('Next')}</span> : null;
   const row = useCarousel('deadlines');
+  // Roadmap animation: when it scrolls into view a yellow line grows from the first step to the
+  // next one, the steps appear one by one and the next step pulses. The line is measured from
+  // the dots themselves, so it follows the layout (row on desktop, column on phones, RTL).
+  const nextIdx = rm.indexOf('next') >= 0 ? rm.indexOf('next') : (rm.every((x) => x === 'passed') ? rm.length - 1 : -1);
+  const rmBox = useRef(null);
+  const [rmIn, setRmIn] = useState(false);
+  const [rmReady, setRmReady] = useState(false);
+  const [prog, setProg] = useState(null);
+  useEffect(() => {
+    const el = rmBox.current; if (!el) return;
+    setRmReady(true);
+    if (!('IntersectionObserver' in window)) { setRmIn(true); return; }
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { setRmIn(true); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    const el = rmBox.current; if (!el || nextIdx < 0) { setProg(null); return; }
+    const measure = () => {
+      const dots = el.querySelectorAll('.rm-dot'); if (!dots[nextIdx]) return;
+      // Layout offsets (not getBoundingClientRect), so the entrance animation's transforms do not skew the line.
+      const c = (d) => { const li = d.offsetParent; return [li.offsetLeft + d.offsetLeft + d.offsetWidth / 2, li.offsetTop + d.offsetTop + d.offsetHeight / 2]; };
+      const [x0, y0] = c(dots[0]); const [x1, y1] = c(dots[nextIdx]);
+      const vertical = Math.abs(x1 - x0) < 2 && nextIdx > 0;
+      setProg(vertical ? { left: x0 - 1, top: y0, width: 2, height: y1 - y0, v: true, rtl: false }
+        : { left: Math.min(x0, x1), top: y0 - 1, width: Math.abs(x1 - x0), height: 2, v: false, rtl: x1 < x0 });
+    };
+    measure();
+    const ro = new ResizeObserver(measure); ro.observe(el);
+    return () => ro.disconnect();
+  }, [nextIdx]);
   return (
     <section id="deadlines" style={{maxWidth: "1280px", margin: "0 auto", padding: "28px 36px 56px"}}>
       <div style={{background: "#1C1C1A", color: "#FFFFFF", borderRadius: "24px", padding: "clamp(24px,4vw,48px)", display: "flex", flexDirection: "column", gap: "32px"}} className="s-padding">
@@ -258,7 +290,7 @@ export default function Deadlines({ heading: H = 'h2' }) {
           </article>
         </div>
         {row.nav}
-        <div className="dl-roadmap" style={{background: "#242220", border: "1px solid #3A3835", borderRadius: "20px", padding: "24px", color: "#FFFFFF", display: "flex", flexDirection: "column", gap: "14px", minWidth: "0"}}>
+        <div className={'dl-roadmap' + (rmReady ? ' rm-ready' : '') + (rmIn ? ' rm-in' : '')} style={{'--rm-n': Math.max(nextIdx, 0), background: "#242220", border: "1px solid #3A3835", borderRadius: "20px", padding: "24px", color: "#FFFFFF", display: "flex", flexDirection: "column", gap: "14px", minWidth: "0"}}>
           <div style={{display: "flex", justifyContent: "space-between", gap: "12px", flexWrap: "wrap", alignItems: "center"}}>
             <span style={{fontSize: "12px", fontWeight: "600", letterSpacing: ".06em", textTransform: "uppercase", color: "#A8A49E"}}>
               {t("E-invoicing roadmap")}
@@ -270,11 +302,12 @@ export default function Deadlines({ heading: H = 'h2' }) {
               {t("Next")}
             </span>
           </div>
-          <div style={{position: "relative"}}>
+          <div ref={rmBox} style={{position: "relative"}}>
             <div aria-hidden="true" style={{position: "absolute", left: "11px", right: "11px", top: "10px", height: "2px", background: "#3A3835"}} className="s-top-10px" />
+            {prog && <div aria-hidden="true" className={'rm-prog' + (prog.v ? ' v' : '') + (prog.rtl ? ' rtl' : '')} style={{left: prog.left + 'px', top: prog.top + 'px', width: prog.width + 'px', height: prog.height + 'px'}} />}
             <ol className="roadmap" style={{listStyle: "none", margin: "0", padding: "0", display: "grid", gridTemplateColumns: "repeat(6,minmax(0,1fr))", gap: "14px"}}>
-              <li className="rm" data-d="2026-07-01" style={{position: "relative", display: "flex", flexDirection: "column", gap: "6px", paddingTop: "30px", minWidth: "0"}}>
-                <span className="rm-dot" style={dotStyle(0)}>{rm[0] === 'passed' ? '✓' : null}</span>
+              <li className="rm" data-d="2026-07-01" style={{'--i': 0, position: "relative", display: "flex", flexDirection: "column", gap: "6px", paddingTop: "30px", minWidth: "0"}}>
+                <span className={'rm-dot' + (rm[0] === 'next' ? ' is-next' : '')} style={dotStyle(0)}>{rm[0] === 'passed' ? '✓' : null}</span>
                 <span style={{fontSize: "14px", fontWeight: "600"}}>
                   {t("1 Jul 2026")}
                 </span>
@@ -283,8 +316,8 @@ export default function Deadlines({ heading: H = 'h2' }) {
                   {t("Pilot and voluntary adoption")}
                 </span>
               </li>
-              <li className="rm" data-d="2026-10-30" style={{position: "relative", display: "flex", flexDirection: "column", gap: "6px", paddingTop: "30px", minWidth: "0"}}>
-                <span className="rm-dot" style={dotStyle(1)}>{rm[1] === 'passed' ? '✓' : null}</span>
+              <li className="rm" data-d="2026-10-30" style={{'--i': 1, position: "relative", display: "flex", flexDirection: "column", gap: "6px", paddingTop: "30px", minWidth: "0"}}>
+                <span className={'rm-dot' + (rm[1] === 'next' ? ' is-next' : '')} style={dotStyle(1)}>{rm[1] === 'passed' ? '✓' : null}</span>
                 <span style={{fontSize: "14px", fontWeight: "600"}}>
                   {t("30 Oct 2026")}
                 </span>
@@ -293,8 +326,8 @@ export default function Deadlines({ heading: H = 'h2' }) {
                   {t("Phase 1 appoints provider")}
                 </span>
               </li>
-              <li className="rm" data-d="2027-01-01" style={{position: "relative", display: "flex", flexDirection: "column", gap: "6px", paddingTop: "30px", minWidth: "0"}}>
-                <span className="rm-dot" style={dotStyle(2)}>{rm[2] === 'passed' ? '✓' : null}</span>
+              <li className="rm" data-d="2027-01-01" style={{'--i': 2, position: "relative", display: "flex", flexDirection: "column", gap: "6px", paddingTop: "30px", minWidth: "0"}}>
+                <span className={'rm-dot' + (rm[2] === 'next' ? ' is-next' : '')} style={dotStyle(2)}>{rm[2] === 'passed' ? '✓' : null}</span>
                 <span style={{fontSize: "14px", fontWeight: "600"}}>
                   {t("1 Jan 2027")}
                 </span>
@@ -303,8 +336,8 @@ export default function Deadlines({ heading: H = 'h2' }) {
                   {t("Phase 1 live (AED 50M+)")}
                 </span>
               </li>
-              <li className="rm" data-d="2027-03-31" style={{position: "relative", display: "flex", flexDirection: "column", gap: "6px", paddingTop: "30px", minWidth: "0"}}>
-                <span className="rm-dot" style={dotStyle(3)}>{rm[3] === 'passed' ? '✓' : null}</span>
+              <li className="rm" data-d="2027-03-31" style={{'--i': 3, position: "relative", display: "flex", flexDirection: "column", gap: "6px", paddingTop: "30px", minWidth: "0"}}>
+                <span className={'rm-dot' + (rm[3] === 'next' ? ' is-next' : '')} style={dotStyle(3)}>{rm[3] === 'passed' ? '✓' : null}</span>
                 <span style={{fontSize: "14px", fontWeight: "600"}}>
                   {t("31 Mar 2027")}
                 </span>
@@ -313,8 +346,8 @@ export default function Deadlines({ heading: H = 'h2' }) {
                   {t("Phase 2 appoints provider")}
                 </span>
               </li>
-              <li className="rm" data-d="2027-07-01" style={{position: "relative", display: "flex", flexDirection: "column", gap: "6px", paddingTop: "30px", minWidth: "0"}}>
-                <span className="rm-dot" style={dotStyle(4)}>{rm[4] === 'passed' ? '✓' : null}</span>
+              <li className="rm" data-d="2027-07-01" style={{'--i': 4, position: "relative", display: "flex", flexDirection: "column", gap: "6px", paddingTop: "30px", minWidth: "0"}}>
+                <span className={'rm-dot' + (rm[4] === 'next' ? ' is-next' : '')} style={dotStyle(4)}>{rm[4] === 'passed' ? '✓' : null}</span>
                 <span style={{fontSize: "14px", fontWeight: "600"}}>
                   {t("1 Jul 2027")}
                 </span>
@@ -323,8 +356,8 @@ export default function Deadlines({ heading: H = 'h2' }) {
                   {t("Phase 2 live (under AED 50M)")}
                 </span>
               </li>
-              <li className="rm" data-d="2027-10-01" style={{position: "relative", display: "flex", flexDirection: "column", gap: "6px", paddingTop: "30px", minWidth: "0"}}>
-                <span className="rm-dot" style={dotStyle(5)}>{rm[5] === 'passed' ? '✓' : null}</span>
+              <li className="rm" data-d="2027-10-01" style={{'--i': 5, position: "relative", display: "flex", flexDirection: "column", gap: "6px", paddingTop: "30px", minWidth: "0"}}>
+                <span className={'rm-dot' + (rm[5] === 'next' ? ' is-next' : '')} style={dotStyle(5)}>{rm[5] === 'passed' ? '✓' : null}</span>
                 <span style={{fontSize: "14px", fontWeight: "600"}}>
                   {t("1 Oct 2027")}
                 </span>

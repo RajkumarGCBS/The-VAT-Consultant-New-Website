@@ -260,5 +260,18 @@ button:hover>.faq-chev:not(.is-open){border-color:#1C1C1A}
 [dir=rtl] .mg-pic{right:auto;left:-6px;transform:scaleX(-1)}
 [dir=rtl] .mg-wave{transform:scaleX(-1)}
 @media (max-width:1280px){.hd-drop.dd-mega{grid-template-columns:repeat(3,minmax(0,1fr)) 250px;padding:22px;gap:22px 20px}.mg-col ul a{font-size:14px;padding:6px 8px}.mg-cta{padding:22px 18px 186px}.mg-art{height:210px}.mg-pic{height:226px}.mg-cta b{font-size:19px}.mg-wa{padding:11px 16px;font-size:14px}}
-
-
+/* E-invoicing roadmap animation (classes set in Deadlines.jsx). rm-ready = JS is running, rm-in = scrolled into view */
+.rm-prog{position:absolute;background:#F6DF4A;border-radius:2px;transform-origin:left center;pointer-events:none;box-shadow:0 0 10px rgba(246,223,74,.45)}
+.rm-prog.rtl{transform-origin:right center}
+.rm-prog.v{transform-origin:center top}
+.rm-ready .rm-prog{transform:scaleX(0)}
+.rm-ready .rm-prog.v{transform:scaleY(0)}
+.rm-in .rm-prog,.rm-in .rm-prog.v{transform:none;transition:transform calc(var(--rm-n) * .28s + .25s) cubic-bezier(.45,0,.2,1) .15s}
+.rm-ready .rm{opacity:0;transform:translateY(12px)}
+.rm-in .rm{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--i) * .28s + .15s)}
+.rm-ready .rm-dot{transform:scale(.3)}
+.rm-in .rm-dot{transform:none;transition:transform .5s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i) * .28s + .2s)}
+.rm-dot.is-next{box-shadow:0 0 0 4px rgba(246,223,74,.18)}
+.rm-in .rm-dot.is-next::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(246,223,74,.75);opacity:0;animation:rmPulse 1.9s ease-out infinite;animation-delay:calc(var(--rm-n) * .28s + .7s)}
+@keyframes rmPulse{0%{transform:scale(.75);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){.rm-ready .rm,.rm-ready .rm-dot,.rm-ready .rm-prog{opacity:1!important;transform:none!important;transition:none!important}.rm-dot.is-next::after{animation:none!important}}
