@@ -293,3 +293,5 @@ button:hover>.faq-chev:not(.is-open){border-color:#1C1C1A}
 @media (max-width:700px){.h1-m{display:inline}.h1-d{display:none}}
 /* Services heading: two lines on phones */
 @media (max-width:700px){#services .sv-h2{font-size:min(36px,7.2vw)!important}}
+/* FAQ photo on phones: photo on top, the dark question box below it (not covering the face) */
+@media (max-width:600px){.faq-fig{aspect-ratio:auto!important;display:flex;flex-direction:column;background:#1C1C1A!important}.faq-fig>img{position:relative!important;inset:auto!important;height:260px!important;object-position:center 15%!important}.faq-fig>figcaption{position:static!important;transform:none!important;width:100%!important;max-width:none!important;border-radius:0!important;padding:20px 18px 22px!important}}
