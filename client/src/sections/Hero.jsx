@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
-import { useT } from '../i18n.jsx';
+import { useT, useLang } from '../i18n.jsx';
 import { useSite } from '../site.jsx';
 
 export default function Hero() {
   const t = useT();
+  const { lang } = useLang();
   const { openConsult, wa } = useSite();
   const video = useRef(null);
 
@@ -29,9 +30,12 @@ export default function Hero() {
             {t("FTA Approved Tax Agency")}
           </span>
           <h1 style={{margin: "0px", fontSize: "clamp(34px, 4.8vw, 68px)", lineHeight: "1.06", color: "rgb(255, 255, 255)", textTransform: "uppercase"}}>
-            {t("UAE’s leading VAT")}
-            <br />
-            {t("& tax consultants")}
+            {lang === 'ar' ? (
+              <>{t("UAE’s leading VAT")}<br />{t("& tax consultants")}</>
+            ) : (
+              // Two lines on wide screens; on phones: UAE’s leading / VAT & tax / consultants
+              <>UAE’s leading <br className="h1-m" />VAT<br className="h1-d" /> &amp; tax <br className="h1-m" />consultants</>
+            )}
           </h1>
           <span style={{fontSize: "18px", color: "rgb(230, 227, 221)", maxWidth: "560px", lineHeight: "1.5"}}>
             {t("Registration, filing and advice, handled end to end by UAE tax specialists.")}

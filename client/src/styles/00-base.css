@@ -285,3 +285,7 @@ button:hover>.faq-chev:not(.is-open){border-color:#1C1C1A}
 .bb-glow{animation:bbGlow 7s ease-in-out infinite}
 @keyframes bbGlow{0%,100%{transform:translate(0,0) scale(1);opacity:1}50%{transform:translate(-24px,18px) scale(1.18);opacity:.75}}
 @media (prefers-reduced-motion:reduce){.ck-ready li,.ck-ready .ck-ic{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}.bb-glow{animation:none!important}}
+
+/* Hero h1 line breaks: two lines on wide screens, three on phones */
+.h1-m{display:none}
+@media (max-width:700px){.h1-m{display:inline}.h1-d{display:none}}
