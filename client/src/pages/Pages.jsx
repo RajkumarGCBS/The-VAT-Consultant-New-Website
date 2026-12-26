@@ -497,10 +497,12 @@ export function ContactPage() {
     <>
       <section id="top" className="ct-top">
         <Crumbs items={[['Contact us']]} />
+        <div className="ct-head">
+          <h1 dir="auto">{t('Talk to a UAE tax expert')}</h1>
+          <p className="ct-intro">{t('Questions about VAT, Corporate Tax, accounting or e-invoicing? Send us a message or reach us directly. Your first consultation is free.')}</p>
+        </div>
         <div className="ct-grid">
           <div className="ct-left">
-            <h1 dir="auto">{t('Talk to a UAE tax expert')}</h1>
-            <p className="ct-intro">{t('Questions about VAT, Corporate Tax, accounting or e-invoicing? Send us a message or reach us directly. Your first consultation is free.')}</p>
             <ul className="ct-methods">
               <li className="ct-m wa">
                 <span className="ct-ic"><WaIcon /></span>

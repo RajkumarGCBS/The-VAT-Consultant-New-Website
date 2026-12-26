@@ -236,11 +236,14 @@
 /* ---------- Contact page (no photo hero) ---------- */
 .ct-top,.ct-more{max-width:1280px;margin:0 auto;padding-left:36px;padding-right:36px}
 .ct-top{padding-top:28px;padding-bottom:64px}
-.ct-top .pg-crumbs ol{font-size:15px;gap:8px;align-items:center}
-.ct-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:56px;align-items:start;margin-top:22px}
+.ct-top .pg-crumbs ol{font-size:15px;gap:8px;align-items:center;justify-content:center}
+/* Heading and intro sit centred above the two columns */
+.ct-head{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;margin:26px auto 0;max-width:760px}
+#top.ct-top>.ct-head{min-height:0!important}
+.ct-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:56px;align-items:start;margin-top:44px}
 .ct-left{display:flex;flex-direction:column;gap:24px;min-width:0}
-.ct-left h1{margin:0;font-size:clamp(36px,4.1vw,58px);line-height:1.08;letter-spacing:-.02em;font-weight:800;color:#1C1C1A}
-.ct-intro{margin:0;font-size:18px;line-height:1.6;color:#3F3C3A;max-width:540px}
+.ct-head h1{margin:0;font-size:clamp(36px,4.1vw,58px);line-height:1.08;letter-spacing:-.02em;font-weight:800;color:#1C1C1A}
+.ct-intro{margin:0;font-size:18px;line-height:1.6;color:#3F3C3A;max-width:620px}
 /* Ways to reach us: a 2 x 2 grid of cards; WhatsApp (the fastest) is the dark one */
 .ct-methods{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .ct-m{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:22px;border-radius:22px;background:#F6F5F2;border:1px solid #ECEAE6;min-width:0;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
@@ -313,7 +316,9 @@
 }
 @media (max-width:600px){
   .ct-top{padding-top:16px;padding-bottom:44px}
-  .ct-left h1{font-size:34px}
+  .ct-head h1{font-size:34px}
+  .ct-head{margin-top:18px;gap:12px}
+  .ct-grid{margin-top:28px}
   .ct-intro{font-size:16.5px}
   .ct-methods{grid-template-columns:minmax(0,1fr);gap:12px}
   .ct-m{padding:18px;gap:12px}
