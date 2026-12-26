@@ -152,18 +152,6 @@ export default function Header() {
         </div>
       </div>
       <div className="mb-menu" hidden={!menu} id="mbMenu" onClick={closeOnLink}>
-        <button className="mb-lang" type="button" data-lang-toggle="" data-i18n-skip="" {...langButton}>
-          <span className="lg-full">
-            {langFull}
-          </span>
-          <span className="lg-short">
-            {langShort}
-          </span>
-          <span aria-hidden="true">
-            {"🌐"}
-          </span>
-        </button>
-        {" "}
         <a className="mb-link" href="/">
           {t("Home")}
         </a>
