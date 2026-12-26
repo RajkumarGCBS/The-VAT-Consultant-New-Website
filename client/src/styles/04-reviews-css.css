@@ -3,7 +3,7 @@
 .rq-box{display:grid}
 #reviews figure:has(.rq-box){position:relative}
 .rq-nav{position:absolute;bottom:40px;inset-inline-end:36px;display:flex;gap:8px}
-@media (max-width:420px){.rq-nav{bottom:auto;top:28px;inset-inline-end:28px}}
+@media (max-width:760px){.rq-nav{bottom:40px;top:auto;inset-inline-end:36px}#reviews .rq-cap{padding-inline-end:96px}}
 .rq-arr{width:40px;height:40px;border-radius:50%;border:1px solid #DDD9D2;background:#FFFFFF;color:#1C1C1A;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .rq-arr:hover{border-color:#1C1C1A;background:#F6DF4A}
 .rq-arr:focus-visible{outline:2px solid #1C1C1A;outline-offset:2px}
