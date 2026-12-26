@@ -13,7 +13,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #1C
 .zoom{overflow:hidden}.zoom img{transition:transform .5s ease}.zoom:hover img{transform:scale(1.04)}
 .fdark a:hover{color:#F6DF4A!important}
 .fdark a.wa:hover{color:#1C1C1A!important}
-.marquee-track{display:flex;width:max-content;animation:marquee-rtl 40s linear infinite}
+.marquee-track{display:flex;width:max-content;animation:marquee-rtl 50s linear infinite}
+.marquee-track>div{flex-basis:230px!important;height:96px!important;padding:18px 36px!important}
+.marquee-track img{max-height:44px!important}
 .marquee:hover .marquee-track{animation-play-state:paused}
 @keyframes marquee-rtl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.marquee-track{animation:none}}

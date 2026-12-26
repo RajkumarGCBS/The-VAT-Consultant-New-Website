@@ -7,6 +7,9 @@
  #why>div:first-child,#about>div:first-child,#process>div:first-child,#reviews>div:first-child,#news>div:first-child{padding-top:40px!important;padding-bottom:40px!important}
  #deadlines{padding-top:20px!important;padding-bottom:40px!important}
  #glance>div:first-child{padding-top:40px!important;padding-bottom:40px!important}
+ .marquee-track{animation-duration:36s}
+ .marquee-track>div{flex-basis:170px!important;height:76px!important;padding:14px 26px!important}
+ .marquee-track img{max-height:32px!important}
  #awards .aw-head{padding-top:40px!important;padding-bottom:20px!important}
  #whatsapp{padding-top:40px!important;padding-bottom:40px!important}
  section h2{letter-spacing:-.02em}
