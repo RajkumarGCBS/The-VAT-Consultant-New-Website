@@ -8,7 +8,7 @@ export async function sendLead(data) {
     const r = await fetch('/api/public/leads', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'tvc' },
-      body: JSON.stringify(data),
+      body: JSON.stringify({ ...data, page_url: location.pathname }),
     });
     const j = await r.json().catch(() => ({}));
     if (r.ok) return { ok: true };

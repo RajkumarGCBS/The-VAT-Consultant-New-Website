@@ -9,6 +9,7 @@ const { audit } = require('../lib/audit');
 const crypto = require('crypto');
 const config = require('../config');
 const siteRender = require('../lib/site-render');
+const mailer = require('../lib/mailer');
 
 const router = express.Router();
 
@@ -35,21 +36,23 @@ const leadSchema = z.object({
   message: z.string().trim().max(2000).optional(),
   website: z.string().max(0).optional(), // honeypot: real people never fill this hidden field
   ref: z.string().max(40).optional(),     // referral code from a ?ref= link
+  page_url: z.string().trim().max(300).regex(/^\/[^\s]*$/).optional().catch(undefined), // page the form was sent from
 });
 
 router.post('/leads', leadLimiter, ah(async (req, res) => {
   const b = leadSchema.parse(req.body);
   const ref = b.ref ? await findReferrer(b.ref) : null;
   const lead = await db.one(
-    `INSERT INTO leads (name, phone, email, company, service, message, source, ip, referral_code)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id`,
+    `INSERT INTO leads (name, phone, email, company, service, message, source, ip, referral_code, page_url)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING id`,
     [b.name, b.phone, b.email || null, b.company || null, b.service || null, b.message || null,
-     ref ? 'referral' : 'website', req.ip || null, ref ? ref.code : null]);
+     ref ? 'referral' : 'website', req.ip || null, ref ? ref.code : null, b.page_url || null]);
   // A visitor who arrived through a partner's or client's link becomes a tracked referral
   if (ref) {
     await createReferral(ref, { business_name: b.company || b.name, contact_name: b.name, phone: b.phone, email: b.email,
       service: b.service, notes: b.message, source: 'link', lead_id: lead.id });
   }
+  mailer.leadAlert({ ...b, referral_code: ref ? ref.code : null });
   res.status(201).json({ ok: true });
 }));
 
@@ -87,6 +90,7 @@ router.post('/partner-applications', leadLimiter, ah(async (req, res) => {
      VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id`,
     [b.company_name, b.contact_name, b.email, b.phone, b.emirate || null, b.partner_type, b.website || null, b.how_they_refer || null]);
   await audit(req, 'partner_applied', 'partner', p.id, { email: b.email });
+  mailer.partnerAlert(b);
   res.status(201).json({ ok: true });
 }));
 

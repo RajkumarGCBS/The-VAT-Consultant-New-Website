@@ -26,6 +26,16 @@ const config = {
   trustProxy: process.env.TRUST_PROXY === 'true',
   // Public address of the website, used in referral links (e.g. https://thevatconsultant.com)
   siteUrl: (process.env.SITE_URL || '').replace(/\/+$/, ''),
+  // Email alerts for new enquiries (see .env.example). Nothing is sent while SMTP_HOST is empty.
+  mail: {
+    host: process.env.SMTP_HOST || '',
+    port: Number(process.env.SMTP_PORT || 465),
+    secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : Number(process.env.SMTP_PORT || 465) === 465,
+    user: process.env.SMTP_USER || '',
+    pass: process.env.SMTP_PASS || '',
+    from: process.env.MAIL_FROM || process.env.SMTP_USER || '',
+    to: (process.env.LEAD_ALERT_TO || '').split(',').map((s) => s.trim()).filter(Boolean),
+  },
   firm: {
     name: 'The VAT Consultant',
     whatsapp: process.env.FIRM_WHATSAPP || '971567019408',
