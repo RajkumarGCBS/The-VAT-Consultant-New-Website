@@ -133,9 +133,6 @@ export default function Reviews() {
                 <span className="rq-name" data-i18n-skip="" dir="ltr" style={{display: "block"}}>
                   {REVIEWS[cap].name}
                 </span>
-                <span style={{fontSize: "13px", color: "rgb(107, 103, 99)"}}>
-                  {t("Verified Google review")}
-                </span>
               </span>
             </figcaption>
           </figure>
