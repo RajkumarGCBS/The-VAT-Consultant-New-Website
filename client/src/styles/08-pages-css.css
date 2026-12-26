@@ -121,7 +121,11 @@
 
 /* Tool pages: only a breadcrumb above the section, which carries the page heading */
 .pg-hero.compact:not(:has(h1)){background:none;padding:12px 0 0;border-radius:0}
-.pg-tool > #faq,.pg-tool > #glance > div,.pg-tool > #news > div{padding-top:24px!important}
+.pg-tool > #faq,.pg-tool > #news > div{padding-top:24px!important}
+/* At a glance has a grey band: keep it clear of the breadcrumb and give the heading room */
+.pg-tool > #glance{margin-top:28px}
+.pg-tool > #glance > div{padding-top:48px!important}
+@media (max-width:760px){.pg-tool > #glance{margin-top:20px}.pg-tool > #glance > div{padding-top:32px!important}}
 .pg-tool h1{font-weight:700}
 /* Arabic: English copy that is not translated yet reads left to right, full width */
 [dir=rtl] .pg-block p,[dir=rtl] .pg-intro{max-width:none}
