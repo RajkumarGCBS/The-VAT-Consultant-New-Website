@@ -23,6 +23,9 @@
  .mnav .mdots{display:flex;justify-content:center;align-items:center;gap:6px;flex:1;flex-wrap:wrap}
  .mnav .mdots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#CFCAC2;transition:width .2s,background .2s;cursor:pointer}
  .mnav .mdots button[aria-current="true"]{width:24px;background:#1C1C1A}
+ /* the dots stay 8px but take a finger-sized tap area */
+ .mnav .mdots button{position:relative}
+ .mnav .mdots button::before{content:"";position:absolute;inset:-18px -3px}
  .mnav .marr{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:1.5px solid #1C1C1A;background:#fff;color:#1C1C1A;display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .15s,background .15s}
  .mnav .marr:active{background:#F6DF4A}
  .mnav .marr[disabled]{opacity:.3;cursor:default}
