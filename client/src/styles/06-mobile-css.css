@@ -17,6 +17,16 @@
  #about .ab-badge>span:last-child>span:last-child{font-size:11.5px!important}
  #faq button[aria-expanded]{font-size:16px!important;line-height:1.4!important;padding:16px 0!important;gap:16px!important}
  #faq button[aria-expanded]+p{font-size:14px!important;margin-bottom:16px!important}
+ /* --- phone type scale: keep body text 14-16px, card titles 17-18px --- */
+ #top h1+span{font-size:16px!important}
+ #services .sv-link{font-size:17px!important}
+ #deadlines h3{font-size:18px!important}
+ #process h3,#process h3 span{font-size:17px!important}
+ #reviews span[style*="96px"]{font-size:64px!important}
+ #reviews .rq-box{font-size:19px!important}
+ #glance p[style*="18px"]{font-size:16px!important}
+ #news h3{font-size:17px!important}
+ #whatsapp p[style*="17px"],#whatsapp p[style*="18px"]{font-size:16px!important}
  #awards .aw-head{padding-top:40px!important;padding-bottom:20px!important}
  #whatsapp{padding-top:40px!important;padding-bottom:40px!important}
  section h2{letter-spacing:-.02em}
