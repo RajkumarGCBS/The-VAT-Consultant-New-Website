@@ -514,7 +514,7 @@ export function ContactPage() {
               </li>
               <li className="ct-m">
                 <span className="ct-ic"><Svg size={20}>{ic.mail}</Svg></span>
-                <div><b>{t('Email us')}</b><span>info@thevatconsultant.com</span></div>
+                <div><b>{t('Email us')}</b><span>info@<wbr />thevatconsultant.com</span></div>
                 <a className="ct-go" href="mailto:info@thevatconsultant.com">{t('Send an email')}<Arrow /></a>
               </li>
               <li className="ct-m">
