@@ -268,7 +268,9 @@
 .ct-m.wa .ct-go:hover{background:#1FBE5A;border-color:#1FBE5A}
 .ct-rating{font-size:15px}
 /* form card */
-.ct-card{background:#F6F5F2;border-radius:28px;padding:36px;position:sticky;top:110px}
+.ct-card{background:#F6F5F2;border-radius:28px;padding:36px}
+/* The contact cards stay in view while the form on the right scrolls past */
+.ct-left{position:sticky;top:110px}
 .ct-form h2,.ct-done h2{margin:0;font-size:28px;line-height:1.2;font-weight:700;color:#1C1C1A}
 .ct-form-sub{margin:8px 0 22px;font-size:15.5px;line-height:1.55;color:#5A5652}
 .ct-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -311,7 +313,7 @@
 @media (max-width:900px){
   .ct-top,.ct-more{padding-left:20px;padding-right:20px}
   .ct-grid{grid-template-columns:minmax(0,1fr)}
-  .ct-card{position:static}
+  .ct-left{position:static}
   .ct-more{grid-template-columns:minmax(0,1fr);gap:14px}
 }
 @media (max-width:600px){
