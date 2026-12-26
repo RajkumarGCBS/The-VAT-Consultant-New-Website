@@ -486,7 +486,6 @@ function ContactForm() {
 export function ContactPage() {
   const t = useT();
   const { wa } = useSite();
-  const rating = t('5.0 from 1,400+ Google reviews');
   const ic = {
     wa: <path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z" />,
     call: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />,
@@ -525,7 +524,6 @@ export function ContactPage() {
                 <a className="ct-go" href={MAPS_LINK} target="_blank" rel="noopener">{t('Get directions')}<Arrow /></a>
               </li>
             </ul>
-            <div className="pg-rating ct-rating"><GoogleG /><span className="pg-stars" aria-hidden="true">★★★★★</span><span>{rating}</span></div>
           </div>
           <div className="ct-card"><ContactForm /></div>
         </div>
