@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { useT } from '../i18n.jsx';
+import { useT, useLang } from '../i18n.jsx';
 import { setGutter, useCarousel } from '../hooks/useCarousel.jsx';
 import { useSite } from '../site.jsx';
 import { CATEGORIES } from '../lib/services.js';
@@ -9,6 +9,7 @@ const TAB_CATS = ['vat', 'ct', 'excise', 'accounting', 'esr', 'more'];
 
 export default function Services() {
   const t = useT();
+  const { lang } = useLang();
   const { openConsult, wa, tab, setTab } = useSite();
   const row = useCarousel('services', [tab]);
   const tablist = useRef(null);
@@ -29,8 +30,8 @@ export default function Services() {
   return (
     <section id="services" style={{maxWidth: "1280px", margin: "0px auto", padding: "56px 36px", display: "flex", flexDirection: "column", gap: "36px"}} className="s-padding-56px-36px">
       <div style={{display: "flex", gap: "32px", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap"}}>
-        <h2 style={{margin: "0px", flex: "1 1 520px", fontSize: "52px", lineHeight: "1.08", textTransform: "uppercase"}} className="s-flex-1-1-520px">
-          {t("Every UAE tax service, one expert team")}
+        <h2 style={{margin: "0px", flex: "1 1 520px", fontSize: "52px", lineHeight: "1.08", textTransform: "uppercase"}} className="s-flex-1-1-520px sv-h2">
+          {lang === 'ar' ? t("Every UAE tax service, one expert team") : <>Every UAE tax service, <br className="h1-m" />one expert team</>}
         </h2>
         <p style={{margin: "0px", flex: "1 1 260px", maxWidth: "320px", fontSize: "15px", lineHeight: "1.6", color: "rgb(107, 103, 99)"}}>
           {t("From registration to returns, audits and refunds, every tax your business deals with is handled by one team.")}

@@ -289,3 +289,5 @@ button:hover>.faq-chev:not(.is-open){border-color:#1C1C1A}
 /* Hero h1 line breaks: two lines on wide screens, three on phones */
 .h1-m{display:none}
 @media (max-width:700px){.h1-m{display:inline}.h1-d{display:none}}
+/* Services heading: two lines on phones */
+@media (max-width:700px){#services .sv-h2{font-size:min(36px,7.2vw)!important}}
