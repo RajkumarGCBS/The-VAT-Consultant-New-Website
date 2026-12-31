@@ -66,8 +66,8 @@ export default function Header() {
     lang: lang === 'ar' ? 'en' : 'ar',
     'aria-label': lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية',
   };
-  const langFull = lang === 'ar' ? 'English' : 'العربية';
-  const langShort = lang === 'ar' ? 'EN' : 'ع';
+  const langFull = lang === 'ar' ? 'EN' : 'AR';
+  const langShort = lang === 'ar' ? 'EN' : 'AR';
 
   return (
     <header className={'site-hd' + (scrolled ? ' scrolled' : '')} id="siteHd" ref={hd}>
