@@ -1,7 +1,7 @@
 /* Inner pages: services, categories, industries, tools, About and Contact (pages/Pages.jsx). */
 
 /* Header and menu: mark the page you are on */
-.hd-link[aria-current=page],.hd-link.here{background:#F6F5F2;font-weight:600}
+.hd-link[aria-current=page],.hd-link.here{background:#F6F5F2;font-weight:500}
 .dd-i[aria-current=page]{background:#F6F5F2}
 .dd-i[aria-current=page] .dd-ic{background:#FFF6B8;border-color:#F6DF4A;color:#1C1C1A}
 
